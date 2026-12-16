@@ -448,6 +448,8 @@ nav.scrolled{background:rgba(8,8,8,0.96);backdrop-filter:blur(16px);border-botto
 .gall-hero::after{content:'';position:absolute;inset:0;background:rgba(8,8,8,0.55)}
 .gall-hero-content{position:relative;z-index:1;text-align:center}
 .gall-body{max-width:1350px;margin:0 auto;padding:3.5rem var(--pad) 5rem}
+.gall-featured{margin-bottom:8px;overflow:hidden}
+.gall-featured img{width:100%;max-height:75vh;object-fit:cover;display:block}
 .gall-grid{columns:3;column-gap:8px}
 .gall-item{break-inside:avoid;margin-bottom:8px;overflow:hidden;position:relative}
 .gall-item img{width:100%;display:block;transition:transform .5s var(--ease)}
@@ -914,6 +916,7 @@ Leave us a Google Review
 </div>
 <div class="gall-body">
 <p style="text-align:center;color:var(--muted);max-width:660px;margin:0 auto 2.5rem;font-size:.9rem;line-height:1.8">Real results from Metro Detroit customers — cars, trucks, SUVs, and boats detailed at driveways, docks, and storage facilities across Grosse Pointe, Warren, Troy, and beyond.</p>
+<div class="gall-featured" id="gall-featured"><img src="https://res.cloudinary.com/dixxacwjv/image/upload/w_1600,q_auto/v1781387241/IMG_0414_wyf2us.jpg" alt="Lamborghini Urus mobile detail Metro Detroit"></div>
 <div class="gall-grid" id="gall-grid">
 <div class="gall-item"><img src="images/IMG_2989.jpg" alt="Cadillac CT5-V mobile detail Metro Detroit" loading="lazy"></div>
 <div class="gall-item"><img src="images/wheel-detail.jpg" alt="Wheel and tire detailing Grosse Pointe" loading="lazy"></div>
@@ -926,7 +929,6 @@ Leave us a Google Review
 <div class="gall-item"><img src="images/IMG_2456.jpg" alt="GMC interior detailing Grosse Pointe" loading="lazy"></div>
 <div class="gall-item"><img src="images/signatureshine.jpg" alt="Signature Shine full detail result" loading="lazy"></div>
 <div class="gall-item"><img src="images/pontoonfinal.jpg" alt="Pontoon boat detailing Metro Detroit" loading="lazy"></div>
-<div class="gall-item"><img src="images/IMG_0414.jpg" alt="Lamborghini Urus mobile detail Metro Detroit" loading="lazy"></div>
 </div>
 <script>
 (function(){
@@ -945,6 +947,13 @@ Leave us a Google Review
     if(!items||!items.length) return;
     var grid=document.getElementById('gall-grid');
     if(!grid) return;
+    // First item (lowest Display Order) is shown full-width above the grid
+    var feat=document.getElementById('gall-featured');
+    if(feat&&items[0].type!=='before-after'&&items[0].imageUrl){
+      var f=items.shift();
+      feat.innerHTML='<img src="'+h(f.imageUrl)+'" alt="'+h(f.altText||f.caption)+'">'+
+        (f.caption?'<p class="gall-caption">'+h(f.caption)+'</p>':'');
+    } else if(feat){ feat.style.display='none'; }
     grid.innerHTML=items.map(function(item){
       if(item.type==='before-after'&&item.beforeUrl&&item.afterUrl){
         return '<div class="gall-ba-item">'+
